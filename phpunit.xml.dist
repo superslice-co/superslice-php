@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php" colors="true" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="unit">
+            <directory>tests</directory>
+            <exclude>tests/LiveSmokeTest.php</exclude>
+        </testsuite>
+        <testsuite name="live">
+            <file>tests/LiveSmokeTest.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>

@@ -211,7 +211,7 @@ final class Client
      */
     public static function multipart(array $parts): array
     {
-        // ponytail: the whole body is built in memory; the API caps uploads at 95 MB.
+        // The whole body is built in memory, which is fine because the API caps uploads at 95 MB.
         $boundary = 'superslice' . bin2hex(random_bytes(12));
         $body = '';
         foreach ($parts as $p) {

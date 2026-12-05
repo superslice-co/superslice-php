@@ -15,6 +15,7 @@ use Superslice\NotFoundError;
 use Superslice\PermissionError;
 use Superslice\PlanLimitError;
 use Superslice\RateLimitError;
+use Superslice\RetiredError;
 use Superslice\ServerError;
 use Superslice\SignatureError;
 use Superslice\SupersliceError;
@@ -191,7 +192,7 @@ final class ClientTest extends TestCase
         return [
             [400, InvalidRequestError::class], [413, InvalidRequestError::class], [401, AuthenticationError::class],
             [402, PlanLimitError::class], [403, PermissionError::class], [404, NotFoundError::class],
-            [409, ConflictError::class],
+            [409, ConflictError::class], [410, RetiredError::class],
         ];
     }
 

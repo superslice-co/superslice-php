@@ -137,6 +137,7 @@ The API answers errors as `application/problem+json`. Each family has its own cl
 | `RateLimitError` | 429 |
 | `InvalidRequestError` | 400, 413 |
 | `PlanLimitError` | 402 |
+| `RetiredError` | 410 |
 | `ServerError` | 5xx |
 | `ConnectionError`, `TimeoutError` | the request never got an answer |
 | `SignatureError` | a callback failed verification |

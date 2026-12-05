@@ -195,6 +195,7 @@ final class Client
             $status === 403 => PermissionError::class,
             $status === 404 => NotFoundError::class,
             $status === 409 => ConflictError::class,
+            $status === 410 => RetiredError::class,
             $status === 429 => RateLimitError::class,
             $status >= 500 => ServerError::class,
             default => SupersliceError::class,

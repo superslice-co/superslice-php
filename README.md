@@ -31,12 +31,12 @@ The package is not yet published to Packagist. Until it is, install from GitHub 
         { "type": "vcs", "url": "https://github.com/superslice-co/superslice-php" }
     ],
     "require": {
-        "superslice/superslice-php": "dev-main"
+        "superslice-co/superslice-php": "dev-main"
     }
 }
 ```
 
-Then run `composer install`. Once it is on Packagist, `composer require superslice/superslice-php` is enough.
+Then run `composer install`. Once it is on Packagist, `composer require superslice-co/superslice-php` is enough.
 
 ## Quickstart
 

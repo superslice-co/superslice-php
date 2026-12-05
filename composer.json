@@ -1,5 +1,5 @@
 {
-    "name": "superslice/superslice-php",
+    "name": "superslice-co/superslice-php",
     "description": "Official PHP library for the Superslice API: slice 3D models on real slicer engines and get print time, filament use and a price back.",
     "type": "library",
     "license": "MIT",

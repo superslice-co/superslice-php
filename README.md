@@ -107,7 +107,11 @@ $client->pricing->set(['enabled' => true, 'currency' => 'USD', 'minimum' => '2.0
 $client->pricing->delete();
 
 $client->slicers->list();
-$client->slicers->update('bambu-studio', ['mode' => 'pick', 'engine_releases' => [$release]]);
+$client->slicers->update('bambu-studio', ['mode' => 'pick', 'versions' => [
+    ['app_version' => '02.09.01.70', 'presets' => 'latest'],      // follow new presets
+    ['app_version' => '02.08.00.67', 'presets' => '02.08.00.60'], // stay on these presets
+]]);
+$client->engines->list('all'); // also retired releases, with dates and change notes
 ```
 
 ## Idempotency

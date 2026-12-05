@@ -173,13 +173,15 @@ final class ClientTest extends TestCase
         $c->pricing->get();
         $c->pricing->set(['enabled' => true, 'currency' => 'USD', 'minimum' => '1', 'lines' => []]);
         $c->pricing->delete();
-        $c->slicers->update('prusa-slicer', ['mode' => 'pick', 'engine_releases' => ['prusa-slicer@2.9.0']]);
+        $c->slicers->update('prusa-slicer', ['mode' => 'pick', 'versions' => [['app_version' => '2.9.0', 'presets' => 'latest']]]);
         $c->presets->delete('pst_1');
         $c->slicers->list();
+        $c->engines->list('all');
         $got = array_map(fn ($r) => $r['method'] . ' ' . $r['uri'], self::$mock->requests());
         $this->assertSame([
             'GET /v1/models/mdl_1', 'PATCH /v1/presets/pst_1', 'DELETE /v1/models/mdl_1', 'GET /v1/pricing',
             'PUT /v1/pricing', 'DELETE /v1/pricing', 'PUT /v1/slicers/prusa-slicer', 'DELETE /v1/presets/pst_1', 'GET /v1/slicers',
+            'GET /v1/engines?status=all',
         ], $got);
         $this->assertSame(['name' => 'New'], json_decode(self::$mock->requests()[1]['body'], true));
     }

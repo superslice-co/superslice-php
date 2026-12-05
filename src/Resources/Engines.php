@@ -18,10 +18,13 @@ final class Engines
     {
     }
 
-    /** @return EngineList */
-    public function list(): array
+    /**
+     * @param 'all'|null $status 'all' also returns retired releases
+     * @return EngineList
+     */
+    public function list(?string $status = null): array
     {
-        return $this->client->request('GET', '/v1/engines');
+        return $this->client->request('GET', '/v1/engines', $status === null ? [] : ['status' => $status]);
     }
 
     /** @return array{data: list<array{name: string, printer_model: string|null, plate_types: list<string>|null, default_process: string|null, default_filament: string|null, unsupported: string|null}>} */

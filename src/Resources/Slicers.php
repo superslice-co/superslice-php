@@ -20,7 +20,7 @@ final class Slicers
     }
 
     /**
-     * @param array{mode: 'off'|'latest'|'pick', engine_releases?: list<string>} $params
+     * @param array{mode: 'off'|'latest'|'pick', versions?: list<array{app_version: string, presets?: string}>} $params
      * @return Slicer
      */
     public function update(string $slicer, array $params): array

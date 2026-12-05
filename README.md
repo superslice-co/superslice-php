@@ -23,20 +23,9 @@ Requires PHP 8.1 or newer with the curl and json extensions. It has no other dep
 
 ## Install
 
-The package is not yet published to Packagist. Until it is, install from GitHub by adding the repository to your `composer.json`:
-
-```json
-{
-    "repositories": [
-        { "type": "vcs", "url": "https://github.com/superslice-co/superslice-php" }
-    ],
-    "require": {
-        "superslice-co/superslice-php": "dev-main"
-    }
-}
+```sh
+composer require superslice-co/superslice-php
 ```
-
-Then run `composer install`. Once it is on Packagist, `composer require superslice-co/superslice-php` is enough.
 
 ## Quickstart
 

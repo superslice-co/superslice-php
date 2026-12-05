@@ -81,7 +81,7 @@ final class ClientTest extends TestCase
         $this->assertSame('GET', $r['method']);
         $this->assertSame('/v1/engines', $r['uri']);
         $this->assertSame('Bearer sk_test_123', $r['headers']['authorization']);
-        $this->assertSame('superslice-php/0.1.0', $r['headers']['user-agent']);
+        $this->assertSame('superslice-php/' . \Superslice\Client::VERSION, $r['headers']['user-agent']);
     }
 
     public function testReleaseWithAtAndPlusIsEncoded(): void
@@ -163,7 +163,7 @@ final class ClientTest extends TestCase
 
     public function testOtherResourcesUseTheRightVerbAndPath(): void
     {
-        for ($i = 0; $i < 9; $i++) {
+        for ($i = 0; $i < 10; $i++) {
             self::$mock->queue($i === 2 || $i === 5 || $i === 7 ? 204 : 200, $i === 2 || $i === 5 || $i === 7 ? null : ['data' => null]);
         }
         $c = $this->client();

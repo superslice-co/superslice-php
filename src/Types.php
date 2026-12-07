@@ -22,7 +22,7 @@ namespace Superslice;
  * @phpstan-type EngineList array{data: list<Engine>}
  * @phpstan-type Preset array{id: string, slicer: SlicerName, kind: 'machine'|'process'|'filament', name: string, base: string, settings: array<string, string|list<string>>, status: 'validating'|'ready'|'failed', releases: list<array{engine_release: string, status: 'validating'|'ready'|'failed', error: array{code: string, message: string}|null, validated_at: string|null}>, used_in_pricing: list<string>, created_at: string}
  * @phpstan-type Slicer array{slicer: SlicerName, mode: 'off'|'latest'|'pick', engine_releases: list<string>, default_engine_release: string|null, versions: list<array{app_version: string, presets: string, engine_release: string|null}>}
- * @phpstan-type PricingLine array{name: string, basis: 'gram'|'hour'|'order'|'percent', amount: string, variations?: list<array{kind: 'filament'|'machine', slicer: SlicerName, amount: string, preset: string, preset_id: string|null, preset_status: 'validating'|'ready'|'failed'|null}>}
+ * @phpstan-type PricingLine array{name: string, basis: 'gram'|'hour'|'order'|'percent', amount: string, variations?: list<array{kind: 'filament'|'machine'|'process'|'supports'|'setting'|'metadata', slicer?: SlicerName, amount: string, preset?: string, preset_id?: string|null, preset_status?: 'validating'|'ready'|'failed'|null, key?: string, value?: string}>}
  * @phpstan-type PricingRules array{enabled: bool, currency: string, minimum: string, lines: list<PricingLine>, updated_at: string}
  * @phpstan-type PutPricingRequest array{enabled?: bool, currency?: string, minimum?: string, lines?: list<array<string, mixed>>}
  * @phpstan-type WebhookEvent array{event: string, event_id: string, data: array<string, mixed>}

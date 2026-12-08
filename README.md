@@ -196,7 +196,7 @@ $client = new Superslice\Client([
 ]);
 ```
 
-A missing key throws `InvalidArgumentException` at construction. Every request sends `Authorization: Bearer <key>` and `User-Agent: superslice-php/1.1.2`.
+A missing key throws `InvalidArgumentException` at construction. Every request sends `Authorization: Bearer <key>` and `User-Agent: superslice-php/1.1.3`.
 
 ## Development
 

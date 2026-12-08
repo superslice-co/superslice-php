@@ -119,10 +119,10 @@ $client->engines->list('all'); // also retired releases, with dates and change n
 Pass an idempotency key so a repeated request returns the same slice instead of slicing twice:
 
 ```php
-$client->slices->create($params, ['idempotency_key' => 'order-1042']);
+$client->slices->create($params, ['idempotency_key' => 'order-1042-line-1']);
 ```
 
-Use one idempotency key per order. Repeating an idempotency key with a different body raises `ConflictError` (`idempotency_conflict`).
+Use one key per quote request, such as the order id plus the line item id, or a UUID you save with the line. A second file in the same order, or a shopper who changes the file or settings, needs a new key. The same key with a different file or settings raises `ConflictError` (`idempotency_conflict`).
 
 ## Errors
 

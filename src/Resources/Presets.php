@@ -14,7 +14,7 @@ final class Presets
     }
 
     /**
-     * Upload a partner preset file (.json, .zip, .bbscfg, .bbsflmt, or .ini).
+     * Upload a partner preset file (.json, .zip, .bbscfg, .bbsflmt, .elegoo_printer, .elegoo_filament, or .ini).
      * `$slicer` is needed for everything except .ini.
      *
      * @param string|resource|array{contents: string, filename?: string} $file

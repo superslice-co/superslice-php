@@ -108,8 +108,8 @@ $client->pricing->delete();
 
 $client->slicers->list();
 $client->slicers->update('bambu-studio', ['mode' => 'pick', 'versions' => [
-    ['app_version' => '02.09.01.70', 'presets' => 'latest'],      // follow new presets
-    ['app_version' => '02.08.00.67', 'presets' => '02.08.00.60'], // stay on these presets
+    ['app_version' => '02.09.01.70', 'presets' => 'latest'],      // follow new preset versions
+    ['app_version' => '02.08.00.67', 'presets' => '02.08.00.60'], // stay on this preset version
 ]]);
 $client->engines->list('all'); // also retired releases, with dates and change notes
 ```
@@ -122,7 +122,7 @@ Pass an idempotency key so a repeated request returns the same slice instead of 
 $client->slices->create($params, ['idempotency_key' => 'order-1042']);
 ```
 
-Use one key per order. Repeating a key with a different body raises `ConflictError` (`idempotency_conflict`).
+Use one idempotency key per order. Repeating an idempotency key with a different body raises `ConflictError` (`idempotency_conflict`).
 
 ## Errors
 
@@ -161,7 +161,9 @@ PHP reserves `getCode()` for an integer, so it returns the HTTP status. The API'
 
 On 429 the client waits for `Retry-After` seconds (1 second if the header is missing). On 5xx and network errors it backs off 0.5, 1 and 2 seconds. It makes up to `max_retries` retries (default 2). GET, PUT, PATCH and DELETE retry freely. `POST /v1/slices` retries only when you pass an idempotency key, because a blind retry could slice twice. Preset uploads are not retried.
 
-## Webhooks
+## Callbacks
+
+The library calls them webhooks, so the code is in `$client->webhooks`.
 
 Superslice sends `slice.completed` and `slice.failed` callbacks signed in the `Superslice-Signature` header. Verify the raw body before you parse it:
 
@@ -170,7 +172,7 @@ $raw = file_get_contents('php://input');
 $header = $_SERVER['HTTP_SUPERSLICE_SIGNATURE'] ?? null;
 
 try {
-    $event = $client->webhooks->verify(getenv('SUPERSLICE_WEBHOOK_SECRET'), $header, $raw);
+    $event = $client->webhooks->verify(getenv('SUPERSLICE_SIGNING_SECRET'), $header, $raw);
 } catch (Superslice\SignatureError $e) {
     http_response_code(400);
     exit('invalid signature');

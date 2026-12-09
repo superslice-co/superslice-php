@@ -27,7 +27,7 @@ use Superslice\Resources\Webhooks;
  */
 final class Client
 {
-    public const VERSION = '1.1.3';
+    public const VERSION = '1.1.4';
     public const DEFAULT_BASE_URL = 'https://api.superslice.co';
 
     public readonly Slices $slices;

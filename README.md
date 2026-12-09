@@ -17,7 +17,7 @@
 
 # Superslice for PHP
 
-Superslice is a slicing API for 3D print quotes: send a model and get print time, filament use and a price from the real Bambu Studio, PrusaSlicer, Creality Print or ElegooSlicer engine.
+Superslice is a slicing API for 3D print quotes: send a model and get print time, filament use and a price from the real Bambu Studio, PrusaSlicer, Creality Print, ElegooSlicer or OrcaSlicer engine.
 
 Requires PHP 8.1 or newer with the curl and json extensions. It has no other dependencies, so it drops into WordPress and WooCommerce plugins without version conflicts.
 
@@ -196,7 +196,7 @@ $client = new Superslice\Client([
 ]);
 ```
 
-A missing key throws `InvalidArgumentException` at construction. Every request sends `Authorization: Bearer <key>` and `User-Agent: superslice-php/1.1.3`.
+A missing key throws `InvalidArgumentException` at construction. Every request sends `Authorization: Bearer <key>` and `User-Agent: superslice-php/1.1.4`.
 
 ## Development
 

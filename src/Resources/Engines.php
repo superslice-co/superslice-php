@@ -27,7 +27,7 @@ final class Engines
         return $this->client->request('GET', '/v1/engines', $status === null ? [] : ['status' => $status]);
     }
 
-    /** @return array{data: list<array{name: string, printer_model: string|null, plate_types: list<string>|null, default_process: string|null, default_filament: string|null, unsupported: string|null}>} */
+    /** @return array{data: list<array{name: string, vendor: string, printer_model: string|null, plate_types: list<string>|null, default_process: string|null, default_filament: string|null, unsupported: string|null}>} */
     public function printers(string $release): array
     {
         return $this->client->request('GET', $this->path($release, 'printers'));

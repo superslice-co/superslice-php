@@ -10,7 +10,7 @@ namespace Superslice;
  * adds later arrive in the arrays untouched. Money is always an integer in the
  * currency's minor unit (`total_minor`, `amount_minor`).
  *
- * @phpstan-type SlicerName 'bambu-studio'|'creality-print'|'elegoo-slicer'|'prusa-slicer'
+ * @phpstan-type SlicerName 'bambu-studio'|'creality-print'|'elegoo-slicer'|'orca-slicer'|'prusa-slicer'
  * @phpstan-type PresetRef string|array{preset_id: string}
  * @phpstan-type PriceLine array{name: string, basis: 'gram'|'hour'|'order'|'percent', amount: string, amount_minor: int}
  * @phpstan-type Price array{currency: string, total_minor: int, lines: list<PriceLine>, minimum_adjustment_minor: int}
